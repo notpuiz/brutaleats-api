@@ -11,7 +11,23 @@ const restaurantSchema = new mongoose.Schema({
     required : true,
     trim : true,
  },
+ category:{
+   type : string,
+   required : true,
+   trim : true,
+ },
+ phone:{
+   type : string,
+   required : false,
+   trim : true,
+ },
+ rating:{
+   type : number,
+   required : false,
+   trim : true,
+ },
     timestamps :true,
+    isOpen : true,
  
 })
 export const restaurantModel = mongoose.model(restaurantSchema) 
