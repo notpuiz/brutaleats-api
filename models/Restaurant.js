@@ -2,28 +2,28 @@
 import mongoose from 'mongoose';
 const restaurantSchema = new mongoose.Schema({
   name: {
-    type: string,
+    type: String,
     minlength: 2,
     required: true,
     trim: true,
   },
   address: {
-    type: string,
+    type: String,
     required: true,
     trim: true,
   },
   category: {
-    type: string,
+    type: String,
     required: true,
     trim: true,
   },
   phone: {
-    type: string,
+    type: String,
     required: false,
     trim: true,
   },
   rating: {
-    type: number,
+    type: Number,
     required: false,
     trim: true,
   },

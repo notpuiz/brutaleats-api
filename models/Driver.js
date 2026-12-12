@@ -1,7 +1,24 @@
 // TODO: write the schema and model for Driver.
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 const driverSchema = new mongoose.Schema({
-    
-})
-
-
+  name: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  phone: {
+    type: String,
+    required: true,
+    uniqe: true,
+  },
+  vehicle: {
+    type: String,
+    required: true,
+  },
+  isAvailable: {
+    type: Boolean,
+    default: true,
+  },
+  timestamps: true,
+});
+export const driver = mongoose.model('driver', driverSchema);
