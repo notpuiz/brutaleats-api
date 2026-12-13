@@ -1,8 +1,23 @@
 // TODO: write the schema and model for Review.
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 const reviewSchema = new mongoose({
-    restaurant :{
-        type : mongoose.Schema.Types.ObjectId,
-        ref : 're'
-    }
-})
+  restaurant: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Restaurant',
+    required: true,
+  },
+  customerName: {
+    type: String,
+    required: true,
+  },
+  rating: {
+    type: Number,
+    required: true,
+    enum: [1, 2, 3, 4, 5],
+  },
+  comment: {
+    type: String,
+    maxlength: 500,
+  },
+});
+export const Reviews = mongoose.model('Review', reviewSchema);
