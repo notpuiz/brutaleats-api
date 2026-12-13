@@ -1,11 +1,11 @@
 // TODO: write the schema and model for Order (and the embedded OrderItem).
 import mongoose from 'mongoose';
-const orderSchema = new mongoose({
-  customername: {
+const orderSchema = new mongoose.Schema({
+  customerName: {
     type: String,
     required: true,
   },
-  customerphone: {
+  customerPhone: {
     type: String,
     required: true,
   },
@@ -14,16 +14,27 @@ const orderSchema = new mongoose({
     ref: 'Restaurant',
     required: true,
   },
-  driver :{
-    type : mongoose.Schema.Types.ObjectId,
-    ref : 'Driver',
-
+  driver: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Driver',
   },
-  Orderitems: [{
-
-  
-    
-  }],
-
+  OrderItems: [
+    {
+      food: { type: String },
+      drink: { type: String },
+      snack: { type: String },
+      required: true,
+    },
+  ],
+  total: {
+    type: Number,
+    required: true,
+  },
+  status: {
+    type: String,
+    enum: ['pending', 'preparing', 'delivered', 'cancelled'],
+    default: 'pending',
+  },
+  timestamps: true,
 });
-export const order = mongoose.model ('Order', orderSchema)
+export const order = mongoose.model('Order', orderSchema);

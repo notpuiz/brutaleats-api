@@ -18,9 +18,10 @@ const menuSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Restaurant',
   },
-  isAvailable : {
-    type : Boolean,
-    default : true,
-  }
+  isAvailable: {
+    type: Boolean,
+    default: true,
+  },
+  timestamps: true,
 });
 export const menuItem = mongoose.model('Menu', menuSchema);

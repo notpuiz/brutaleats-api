@@ -19,5 +19,6 @@ const reviewSchema = new mongoose({
     type: String,
     maxlength: 500,
   },
+  timestamps: true,
 });
 export const Reviews = mongoose.model('Review', reviewSchema);
