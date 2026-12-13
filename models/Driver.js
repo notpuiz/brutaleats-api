@@ -14,6 +14,8 @@ const driverSchema = new mongoose.Schema({
   vehicle: {
     type: String,
     required: true,
+    enum : [motorbike,tuktuk,car],
+    
   },
   isAvailable: {
     type: Boolean,
@@ -21,4 +23,4 @@ const driverSchema = new mongoose.Schema({
   },
   timestamps: true,
 });
-export const driver = mongoose.model('driver', driverSchema);
+export const driver = mongoose.model('Driver',driverSchema);

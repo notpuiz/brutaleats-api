@@ -16,6 +16,7 @@ const restaurantSchema = new mongoose.Schema({
     type: String,
     required: true,
     trim: true,
+    enum : [ khmer , chinese , fast-food , drinks , other ],
   },
   phone: {
     type: String,
@@ -33,4 +34,4 @@ const restaurantSchema = new mongoose.Schema({
   },
   timestamps: true,
 });
-export const restaurantModel = mongoose.model('restaurant', restaurantSchema);
+export const restaurantModel = mongoose.model('Restaurant', restaurantSchema);
