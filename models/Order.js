@@ -1,5 +1,6 @@
 // TODO: write the schema and model for Order (and the embedded OrderItem).
 import mongoose from 'mongoose';
+import { menuItem } from './MenuItem';
 const orderSchema = new mongoose.Schema({
   customerName: {
     type: String,
@@ -18,14 +19,26 @@ const orderSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Driver',
   },
-  OrderItems: [
-    {
-      food: { type: String },
-      drink: { type: String },
-      snack: { type: String },
+  items: {
+    menuItem: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'MenuItem',
+      required : true,
+    },
+    name: {
+      type: String,
       required: true,
     },
-  ],
+    price: {
+      type: Number,
+      required: true,
+    },
+    quantity: {
+      type: Number,
+      required: true,
+      min: 1,
+    },
+  },
   total: {
     type: Number,
     required: true,

@@ -12,10 +12,11 @@ const menuSchema = new mongoose.Schema({
   price: {
     type: Number,
     required: true,
-    minlength: 0.5,
+    min: 0.5,
   },
   restaurant: {
     type: mongoose.Schema.Types.ObjectId,
+    required: true,
     ref: 'Restaurant',
   },
   isAvailable: {
@@ -24,4 +25,4 @@ const menuSchema = new mongoose.Schema({
   },
   timestamps: true,
 });
-export const menuItem = mongoose.model('Menu', menuSchema);
+export const menuItem = mongoose.model('MenuItem', menuSchema);
