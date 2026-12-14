@@ -9,7 +9,7 @@ const driverSchema = new mongoose.Schema({
   phone: {
     type: String,
     required: true,
-    uniqe: true,
+    unique: true,
   },
   vehicle: {
     type: String,

@@ -1,6 +1,6 @@
 // TODO: write the schema and model for Review.
 import mongoose from 'mongoose';
-const reviewSchema = new mongoose({
+const reviewSchema = new mongoose.Schema({
   restaurant: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Restaurant',
