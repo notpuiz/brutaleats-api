@@ -4,7 +4,7 @@ import { menuItem } from './MenuItem';
 const orderSchema = new mongoose.Schema({
   customerName: {
     type: String,
-    required: true,
+    required: [true, 'Name is required'],
   },
   customerPhone: {
     type: String,
@@ -20,10 +20,11 @@ const orderSchema = new mongoose.Schema({
     ref: 'Driver',
   },
   items: {
+    required: [true, 'Orders needs atleast One items'],
     menuItem: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'MenuItem',
-      required : true,
+      required: true,
     },
     name: {
       type: String,

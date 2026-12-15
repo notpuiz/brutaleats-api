@@ -4,7 +4,7 @@ const restaurantSchema = new mongoose.Schema({
   name: {
     type: String,
     minlength: 2,
-    required: true,
+    required: [true, 'Name is required'],
     trim: true,
   },
   address: {

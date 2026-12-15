@@ -8,11 +8,11 @@ const reviewSchema = new mongoose.Schema({
   },
   customerName: {
     type: String,
-    required: true,
+    required: [true, 'Name is required'],
   },
   rating: {
     type: Number,
-    required: true,
+    required: [true, 'Rating must be from 1 to 5'],
     enum: [1, 2, 3, 4, 5],
   },
   comment: {
