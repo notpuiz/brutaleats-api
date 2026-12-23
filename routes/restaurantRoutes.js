@@ -1,1 +1,8 @@
-// TODO: create the router. See Part 4, endpoints 1-5.
+import express, { Router } from 'express';
+const restaurantRouter = express.Router();
+
+restaurantRouter.get('/api/restaurant', (req, res) => {
+    const {}
+  res.status(201).json();
+});
+export default Router;
